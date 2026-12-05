@@ -1,0 +1,16 @@
+protocol: "1.1"
+kind: repo
+name: starter-fullstack
+summary: React + Vite frontend, FastAPI backend, SQLite and a simple email/password auth stub. Runs with one command and no keys.
+repo:
+  url: "https://github.com/Tech-Realm/starter-fullstack"
+  default_branch: main
+run:
+  setup: "./dev.sh --setup"
+  start: "PORT=${PORT} ./start.sh"
+  port: 8000
+  health_url: "http://127.0.0.1:${PORT}/api/health"
+  health_timeout: 120
+services: []
+rules: rules.yaml
+private_part: false

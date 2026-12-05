@@ -1,0 +1,45 @@
+/* App layout. Colours, fonts and shared pieces come from nova.css tokens. */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 72px; position: relative; z-index: 2; }
+.brand { font: 600 15px/1 var(--mono); text-decoration: none; letter-spacing: .02em; }
+.top-right { display: flex; align-items: center; gap: 12px; }
+.who { font-size: 13px; }
+
+.hero { position: relative; min-height: calc(100vh - 140px); display: flex; align-items: center; padding: 48px 0 72px; overflow: hidden; }
+.field { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hero-grid { position: relative; display: grid; grid-template-columns: 1.2fr 1fr; gap: 56px; align-items: center; }
+.hero-copy { display: grid; gap: 22px; }
+.hero h1 em { font-style: normal; }
+.lede { font-size: 18px; max-width: 46ch; }
+
+.auth { display: grid; gap: 16px; padding: 28px; background: rgba(27, 27, 27, .92); backdrop-filter: blur(6px); }
+.auth h2 { font-size: 1.8rem; }
+.link { background: none; border: 0; color: var(--muted); font: 14px var(--sans); cursor: pointer; min-height: 44px; }
+.link:hover { color: var(--ink); }
+.fine { font-size: 12px; }
+.error { color: #f08a7a; font-size: 14px; }
+
+.board { padding: 40px 0 96px; display: grid; gap: 28px; max-width: 760px; }
+.board-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+.stats { display: flex; gap: 28px; }
+.stats div { display: grid; }
+.num { font: 500 2.4rem/1 var(--display); }
+.add { display: flex; gap: 10px; }
+.add input { flex: 1; font-size: 16px; }
+.list { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.list li { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-top: 1px solid var(--line); background: var(--panel); }
+.list li:first-child { border-top: 0; }
+.list li.done span { color: var(--muted); text-decoration: line-through; }
+.check { display: flex; align-items: center; gap: 12px; flex: 1; font-size: 15px; color: var(--ink); cursor: pointer; min-height: 32px; }
+.check input { width: 18px; min-height: 18px; height: 18px; accent-color: var(--accent); }
+.when { font-size: 12px; }
+.icon { background: none; border: 0; color: var(--muted); font-size: 22px; width: 44px; height: 44px; cursor: pointer; border-radius: 8px; }
+.icon:hover { color: var(--ink); background: #222; }
+.empty { display: grid; gap: 8px; }
+.foot { padding: 24px 0 32px; font-size: 12px; border-top: 1px solid var(--line); }
+
+@media (max-width: 720px) {
+  .hero { min-height: auto; padding: 24px 0 56px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+  .who { display: none; }
+  .when { display: none; }
+}
