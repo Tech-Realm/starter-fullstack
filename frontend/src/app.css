@@ -2,6 +2,8 @@
 .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 72px; position: relative; z-index: 2; }
 .brand { font: 600 15px/1 var(--mono); text-decoration: none; letter-spacing: .02em; }
 .top-right { display: flex; align-items: center; gap: 12px; }
+.top-right .badge, .top-right .btn { white-space: nowrap; }
+@media (max-width: 420px) { .brand { font-size: 13px; } .top-right { gap: 8px; } .top-right .btn { padding: 0 14px; } }
 .who { font-size: 13px; }
 
 .hero { position: relative; min-height: calc(100vh - 140px); display: flex; align-items: center; padding: 48px 0 72px; overflow: hidden; }
