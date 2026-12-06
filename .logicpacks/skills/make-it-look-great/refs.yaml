@@ -1,47 +1,65 @@
 version: 1
 code:
   - id: tokens
-    path: frontend/src/nova.css
+    path: frontend/src/app.css
     symbol: bg
-    lines: [26, 39]
-    sha256: 6c0719d99d22f90a39fee79585927e5ef9d7ac242269fc25b935a097127532fa
+    lines: [3, 8]
+    sha256: b5d8e61665b5055075a83ff94d274fc8052e8746e778e827923269bce9e7e7a3
     role: config
-  - id: dot-field
-    path: frontend/src/dotfield.js
-    symbol: mountDotField
-    lines: [11, 81]
-    sha256: 524cb3cf5d259b3db61b30045aff8673dd1ac92a3aa2108987f2c906294619b8
+  - id: landing
+    path: frontend/src/Landing.jsx
+    symbol: Landing
+    lines: [14, 87]
+    sha256: 178244483c12b9111f3b9f588005a5edea27b0112892ba4452b6ab05157bef42
     role: renders
-  - id: sign-in-hero
-    path: frontend/src/SignIn.jsx
-    symbol: SignIn
-    lines: [5, 55]
-    sha256: 3731e55499080418a6558aa2d7b342eab0c630a3385b824da8e840de9021f371
+  - id: auth-card
+    path: frontend/src/Auth.jsx
+    symbol: AuthCard
+    lines: [7, 66]
+    sha256: 21cc14e3437be1bc2e05d209806e75402c6155aefe6bb89a2c81fbf2796b268a
     role: renders
-  - id: notes-screen
-    path: frontend/src/Notes.jsx
-    symbol: Notes
-    lines: [5, 72]
-    sha256: c9e76b6835390c11bb5291f86a020d8d0cdafb31e2769da0ae2e567edd76a38f
+  - id: task-board
+    path: frontend/src/Tasks.jsx
+    symbol: Tasks
+    lines: [11, 102]
+    sha256: bfedd8c41d805907497d61c63c3f8f380f34980da45a8cb542672ee510be90a0
     role: renders
-  - id: app-shell
-    path: frontend/src/App.jsx
-    symbol: App
-    lines: [6, 36]
-    sha256: 122f5d22f1e6b9618e89f872e8d7e4e6f5aabbbf852eadf1ab47038bcbe8ea74
-    role: renders
+  - id: api-client
+    path: frontend/src/api.js
+    symbol: api
+    lines: [25, 41]
+    sha256: 0ba18849e3eb843a96fce52ae31d3ef54a56ed6b5dd9f5e021bcc47e879942d0
+    role: fetches
+  - id: session-guard
+    path: backend/auth.py
+    symbol: current_user
+    lines: [79, 91]
+    sha256: 8d4149e47c5935e148215ee8c18182242a8d1cf45a23dfcd38ed02380205e35b
+    role: handler
+  - id: task-routes
+    path: backend/main.py
+    symbol: list_tasks
+    lines: [289, 342]
+    sha256: 2432d6aab40fc8f3af49adc49c1cb499691dc179961a813edaaeca280c811ed1
+    role: route
+  - id: demo-wipe
+    path: backend/db.py
+    symbol: demo_maintenance
+    lines: [96, 103]
+    sha256: 224f10bb6b323ec5336bfa72333c78e46825b1327e5e860b18684cb9e0ea6700
+    role: handler
 screens:
-  - {route: "/ (signed out)", file: frontend/src/SignIn.jsx, line: 5}
-  - {route: "/ (signed in)", file: frontend/src/Notes.jsx, line: 5}
+  - {route: "/ (signed out)", file: frontend/src/Landing.jsx, line: 14}
+  - {route: "/ (signed in)", file: frontend/src/Tasks.jsx, line: 11}
+  - {route: "#/account", file: frontend/src/Account.jsx, line: 6}
 flows:
-  - name: sign up and add a note
-    steps: ["open /", "Sign up with any email and an 8+ character password", "add a note", "tick it done"]
+  - name: sign up and add a task
+    steps: ["open /", "Sign up with any email and an 8+ character password", "add a task", "tick it done", "log out and log in again"]
     demo:
       start: "./dev.sh"
-      url: "http://127.0.0.1:5173/"
-      action: "sign up as demo@example.com / demo-pass-123, add a note"
-      expect: "the note appears in the list and the open counter goes up"
+      url: "http://127.0.0.1:5380/"
+      action: "sign up as demo@example.com / demo-pass-123, add a task"
+      expect: "the task appears in the list and the open counter goes up"
 services: []
 verify:
-  - "./dev.sh --setup && .venv/bin/python -m unittest discover -s backend/tests -t ."
-  - "cd frontend && npm run build"
+  - "npm test"

@@ -6,8 +6,9 @@ dist/
 !.env.example
 __pycache__/
 *.pyc
+.pytest_cache/
 .venv/
-data/*.db
+backend/data/
 .lp-mock/
 .env.lp
 lp-run.sh

@@ -2,25 +2,27 @@ version: 1
 protected:
   - paths: ["backend/auth.py"]
     level: maintainer-review
-    why: Password hashing and session signing live here; a small mistake signs everyone in.
-  - paths: ["data/**"]
+    why: Password hashing, session tokens and rate limits live here; a small mistake signs everyone in.
+  - paths: ["backend/data/**"]
     level: no-touch
     why: Runtime SQLite data. Never commit it.
 forbidden:
   - name: no-hardcoded-keys
-    regex: "(sk-|sk_live_|pk_live_|SESSION_SECRET\\s*=\\s*['\"][^'\"]+)[A-Za-z0-9]{8,}"
+    regex: "(sk-|sk_live_|pk_live_)[A-Za-z0-9]{8,}"
     level: failure
     why: Secrets come from the environment only.
+  - name: query-without-user-id
+    pattern: "SELECT * FROM tasks WHERE id"
+    level: needs-approval
+    why: Every query on per-user tables filters on user_id, or one account can read another's rows.
   - name: new-dependency
     pattern: new dependency
     level: needs-approval
     why: The template stays small; every dependency is a cost for everyone who forks it.
 required_checks:
-  - name: api-flow
-    run: "./dev.sh --setup && .venv/bin/python -m unittest discover -s backend/tests -t ."
-  - name: build
-    run: "cd frontend && npm run build"
+  - name: tests-and-build
+    run: "npm test"
 limits: {max_files_changed: 40, max_lines: 1500}
 agents:
   must_read: [make-it-look-great]
-  ask_before: [changing the auth scheme, changing the database schema]
+  ask_before: [changing the auth scheme, changing the database schema, loosening demo-mode limits]

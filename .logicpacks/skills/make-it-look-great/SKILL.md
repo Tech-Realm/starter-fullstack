@@ -1,97 +1,75 @@
 ---
 name: make-it-look-great
-description: "Restyle or extend the starter-fullstack app (React + Vite, FastAPI, SQLite, auth stub) in the NovaMotion visual language: dark panels, one amber accent, Fraunces headlines, Geist UI, a calm dot-field hero behind sign-in, mobile-first at 390 px and fast. Use before changing any screen, form, list or style."
+description: "Restyle or extend the starter-fullstack app (React + Vite, FastAPI, SQLite, real accounts) in its own look: warm paper background, one deep-teal accent, Instrument Sans UI with JetBrains Mono for labels and code, a faint blueprint grid on the landing hero, light theme first with a dark theme, mobile-first at 390 px. Use before changing any screen, form, list or style."
 ---
 # Make it look great (starter-fullstack)
 
-Use this when you restyle, extend or add a screen to this app. Follow the rules below exactly; they keep every screen in one
-visual language (dark, calm, one warm accent, serif headlines) and keep the page fast on a phone.
+Use this when you restyle, extend or add a screen. The look is a neutral developer-starter: calm paper surfaces, one teal accent, monospace for anything that is code or a label. It must stay readable as a teaching app, so clarity beats decoration.
 
 ## Where the look lives
 
-- Tokens, fonts, buttons, cards, badges, inputs, entrance rises: `frontend/src/nova.css` (`:root` tokens from line 26). Change a token there, never hard-code a colour in a component.
-- App layout (header, hero grid, notes list, empty state, breakpoints): `frontend/src/app.css`.
-- Hero background: `frontend/src/dotfield.js` (`mountDotField`, line 11), wrapped by `frontend/src/DotField.jsx`. Used ONLY on the signed-out screen.
-- Screens: `frontend/src/SignIn.jsx` (`SignIn`, line 5, signed out), `frontend/src/Notes.jsx` (`Notes`, line 5, signed in), shell and header in `frontend/src/App.jsx` (`App`, line 6).
-- API the screens call: `frontend/src/api.js` -> `backend/main.py` (`/api/...`).
+- Tokens, buttons, inputs, cards, header, landing sections, task rows, notices: `frontend/src/app.css` (`:root` tokens from line 3, dark tokens in `[data-theme='dark']`). Change a token, never hard-code a colour in a component.
+- Theme: `frontend/public/theme.js` sets `data-theme` before first paint; `ThemeToggle` in `frontend/src/ui.jsx` flips and saves it.
+- Screens: `frontend/src/Landing.jsx` (`Landing`, signed out, with the auth card), `frontend/src/Auth.jsx` (`AuthCard`: sign up, log in, forgot, reset), `frontend/src/Tasks.jsx` (`Tasks`, the signed-in board), `frontend/src/Account.jsx` (stats panel, delete account), shell and header in `frontend/src/App.jsx`.
+- Network: `frontend/src/api.js` -> `backend/main.py` (`/api/...`).
 
-Run it first and look at it: `./dev.sh` (no keys needed), then open http://127.0.0.1:5173 (sign up with any email, e.g. demo@example.com and an 8+ character password). Check 1440 px wide and 390 px wide.
+Run it and look: `./dev.sh`, open http://127.0.0.1:5380, sign up with any email. Check 1440 px and 390 px, light and dark. `DEMO_MODE=1 ./dev.sh` shows the demo banner.
 
-## Colour (use the tokens, never new hex values)
+## Colour (tokens only)
 
-| token | value | use |
-|---|---|---|
-| `--bg` | `#121212` | page background |
-| `--panel` | `#1b1b1b` | cards, panels, inputs on hover |
-| `--line` | `#2c2c2c` | 1 px borders and dividers |
-| `--ink` | `#ececea` | body text and headlines |
-| `--muted` | `#a3a3a1` | secondary text, labels |
-| `--accent` | `#efb548` | ONE warm accent: the primary button, the one number or word that matters, focus rings |
+| token | light | dark | use |
+|---|---|---|---|
+| `--bg` | `#f6f5f0` | `#0e1211` | page |
+| `--surface` | `#ffffff` | `#161c1a` | cards, rows, inputs |
+| `--ink` / `--muted` | `#181c1a` / `#566059` | `#e9eeeb` / `#9fada6` | text |
+| `--line` | `#dedbd0` | `#27312e` | 1 px borders |
+| `--accent` | `#0a6b5c` | `#4fd1b5` | primary button, active tab, links, focus ring |
+| `--limit` / `--danger` | amber / red | tuned for dark | limit notices (429 / 413) and real errors |
 
-- One accent per view. If two things are amber, one of them is wrong.
-- No gradients on text, no glows, no drop shadows heavier than a 1 px line. Depth comes from `--panel` on `--bg`.
-- Status colours are allowed only inside small badges (mock = amber, live = green).
+- One accent. Limits (429, 413, demo caps) use the amber `.notice.limit`; real failures use the red `.notice.fail`. Do not mix them up: a limit is the app working as designed.
+- No gradients on text, no shadows heavier than a 1 px border, no purple, no emoji. Icons are small inline SVG strokes (see `Icon` in `Tasks.jsx`).
+- Every pair must stay at AA contrast in both themes.
 
 ## Type
 
-- Headlines: **Fraunces** (`var(--display)`), weight 400-600, letter-spacing -0.02em, line-height 1.05. Big: `clamp(2.6rem, 7vw, 5.2rem)` for h1.
-- UI and body: **Geist** (`var(--sans)`), 15-17 px, line-height 1.55. Labels, numbers, code, eyebrows: **Geist Mono** (`var(--mono)`), 11-13 px, uppercase with 0.12em tracking for eyebrows.
-- Fonts are self-hosted woff2 from the OFL `@fontsource-variable` packages in `frontend/public/fonts/`, with `font-display: swap`. Never add a Google Fonts link or a second font family.
-- Line length 45-75 characters for paragraphs (`max-width: 60ch`).
+- UI and headings: **Instrument Sans** (`--sans`), headings 650 weight, letter-spacing -0.02em, line-height 1.12. h1 is `clamp(2.1rem, 8vw, 3.7rem)`.
+- Labels, eyebrows, code, the logo wordmark, counts: **JetBrains Mono** (`--mono`). Eyebrows are 12 px uppercase with 0.1em tracking.
+- Fonts are two self-hosted woff2 files in `frontend/public/fonts/` (OFL, licence next to them). Never add a font link or a third family. Inputs stay 16 px so iOS does not zoom.
 
-## Composition: one asset carries the page, the UI is the hero
+## Composition
 
-- Each view has ONE thing that carries it: on the signed-out screen the dot field behind the headline and the sign-in card; on the signed-in screen the notes list itself (the UI is the hero, no decoration). Everything else is quiet text on dark.
-- No stock photos, no illustration packs, no icon soup. If you need an image, use a real capture of the app.
-- Generous space: sections at least 96 px apart on desktop, 64 px on mobile. Align to one 1120 px column.
+- Landing: headline and the auth card side by side on desktop, stacked on mobile with the form right under the lede. The faint blueprint grid (`.grid-bg`) belongs to the hero only; it fades into the page.
+- Then three sections in this order: what is inside (three numbered layers plus the request trace), what is wired (six items under a 2 px accent rule), how to deploy (numbered code blocks). Sections 56 px apart on mobile, 88 px on desktop, one 1080 px column.
+- Signed in: a 760 px column. Header, "Tasks" heading with counts, add form, filter tabs with counts, then one card per task. The UI is the hero; no illustration.
+- Empty, loading (skeleton rows) and error states are real components, not afterthoughts.
 
-## Motion explains, it does not decorate
+## Motion and speed
 
-- Entrances: elements rise 14 px and fade in once, `0.8s cubic-bezier(0.22, 1, 0.36, 1)`, staggered 80 ms (`.rise .d1 .d2 ...`). Nothing loops except the hero field.
-- Background field (if this view has one): canvas 2D dot matrix with slow wave lines, capped at 30 fps, devicePixelRatio capped at 1.5, paused when off-screen (IntersectionObserver) and in hidden tabs (visibilitychange), one still frame under `prefers-reduced-motion`. Quieter dots behind the headline so it always reads. No video backgrounds, no Lottie, no WebGL for decoration.
-- Hover: border colour or 1 px lift only, 200 ms with the same easing.
-- Every animation must respect `prefers-reduced-motion: reduce`.
+- Almost none: 150 ms border/background transitions and a skeleton shimmer. `prefers-reduced-motion` turns everything off.
+- Headline text is the LCP element, the Instrument Sans file is preloaded, no third-party scripts. The whole JS bundle is about 52 KB gzipped (React is the only runtime dependency; keep it that way).
 
-## Mobile first (390 px)
+## Mobile (390 px)
 
-- Design at 390 px first, then widen. No horizontal scroll at 390 px (`document.documentElement.scrollWidth <= 390`).
-- Tap targets at least 44 px tall. Inputs at least 16 px font so iOS does not zoom.
-- Stack columns below 720 px; keep the primary action visible without scrolling.
+- No horizontal scroll (`document.documentElement.scrollWidth <= 390`) on any route. Grid children need `min-width: 0` and `minmax(0, 1fr)` columns, code blocks scroll inside themselves.
+- Tap targets 44 px: task actions are 44 px icon buttons, the checkbox is a 44 px label around a 22 px box. The nav becomes a second row under the logo.
 
-## Speed (LCP under 1.5 s on mobile)
+## Rules specific to this app
 
-- The LCP element is the headline text, not an image. Preload the Fraunces woff2 used by the h1.
-- No render-blocking third-party scripts, no analytics in the template, no web fonts from CDNs.
-- Images: WebP or AVIF, explicit width and height, `loading="lazy"` below the fold.
-- Keep JS for the first view small (the whole bundle is about 50 KB gzipped; React is the only runtime dependency, keep it that way).
-
-## This template
-
-- **Auth screens.** Headline left, the form card right on desktop; stacked on mobile with the form directly under the lede. One primary button (amber) per form; the mode switch ("Have an account? Sign in") is a quiet text button. Errors appear under the inputs in one short sentence, never as alerts or toasts.
-- **The auth-stub badge.** The amber `auth stub` badge in the header stays visible until real auth replaces `backend/auth.py`. Do not hide it to make a screenshot look cleaner; remove it in the same change that ships real auth.
-- **Forms.** Labels above inputs (`label` wraps `input`, 13 px muted). Inputs 44 px tall, 16 px text. Submit on Enter. Disable the button while the request runs.
-- **Lists of records.** One bordered list (`.list`) with 1 px `--line` dividers, rows at least 44 px. Secondary data (dates, counts) in Geist Mono muted; hide it below 720 px before you wrap text. A done/archived row goes muted with a line-through, it does not change colour.
-- **Numbers that matter.** Counters use Fraunces at 2.4rem; only the one that needs action (open notes) is amber.
-- **Empty states.** A card with a Fraunces h3, one muted sentence that says what to do next, and where the data lives. No illustrations.
-- **Adding a page.** Add `frontend/src/<Page>.jsx`, render it from `App.jsx` (add a router only if you have three or more pages), add its API under `/api/<thing>` in `backend/main.py` with `Depends(current_user)` for anything private, and give it the same structure: eyebrow, Fraunces h1, then the working UI. Keep `.rise` entrances on the heading and first block only.
-- **Tables.** For wider records use a `<table>` with mono column heads (11 px, uppercase), `--line` row borders, no zebra stripes; on mobile turn each row into a stacked card.
+- Optimistic UI: change the screen first, send the request, roll back and show the server's message on failure (`optimistic` in `Tasks.jsx`). New lists should copy it.
+- Show server errors as the server wrote them (`error.message`); never invent text for 429 / 413.
+- Adding a page: a file in `frontend/src/`, one more branch in `App.jsx`, one more route in `backend/main.py` using `Depends(current_user)` and `WHERE user_id = ?`.
+- Demo mode must keep working: no feature may publish a visitor's text to other visitors.
 
 ## Checklist before you finish
 
-- [ ] Only the six colour tokens are used; one amber accent per view.
-- [ ] Headlines in Fraunces, UI in Geist, numbers and labels in Geist Mono; no new font files or font links.
-- [ ] Entrance rises use `cubic-bezier(0.22, 1, 0.36, 1)` and run once; nothing else loops.
-- [ ] `prefers-reduced-motion: reduce` shows a still page.
-- [ ] 390 px wide: no horizontal scroll, tap targets >= 44 px, primary action above the fold.
-- [ ] Lighthouse mobile: LCP < 1.5 s, CLS < 0.05.
-- [ ] The `auth stub` badge is still in the header (unless real auth shipped).
-- [ ] Signed-out and signed-in screens both checked at 390 px; the notes input and Add button fit on one line.
-- [ ] The dot field appears only behind the sign-in hero.
-- [ ] No key values anywhere (code, docs, screenshots). Keys are names in `.env.example` only.
+- [ ] Only tokens used; dark theme looks right too.
+- [ ] 390 px: no horizontal scroll, 44 px targets, add form on one line, primary action visible.
+- [ ] Landing, sign-up, board, account checked at 390 and 1440.
+- [ ] Keyboard: visible focus everywhere, tabs and dialogs reachable.
+- [ ] `npm test` passes.
 
 ## Verify
 
 ```bash
-./dev.sh --setup && .venv/bin/python -m unittest discover -s backend/tests -t .
-cd frontend && npm run build
+npm test
 ```
