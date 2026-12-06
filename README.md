@@ -4,7 +4,7 @@
 
 The minimal full-stack starter: React + Vite on the front, FastAPI + SQLite behind it, with **real accounts** (sign up, log in, log out, password reset, delete account) and one complete feature, a per-user task board. About 500 lines of backend and 600 of frontend, written to be read. Runs with one command, needs no keys, ships as one Docker image.
 
-Live demo: <DEMO_URL>
+Live demo: https://fullstack.demo.logicpacks.io/
 
 ![Starter Fullstack screenshot](docs/screenshot.png)
 
